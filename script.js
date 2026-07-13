@@ -1,145 +1,114 @@
-// ===============================
-// MUYERN TRUST CYBERSECURITY
-// ===============================
+document.addEventListener("DOMContentLoaded", () => {
+    const nav = document.querySelector("nav");
+    const topButton = document.getElementById("topBtn");
 
-// Back To Top Button
+    // Navbar effect on scroll
+    window.addEventListener(
+        "scroll",
+        () => {
+            if (nav) {
+                if (window.scrollY > 60) {
+                    nav.style.background = "rgba(7, 7, 12, 0.97)";
+                    nav.style.boxShadow = "0 24px 70px rgba(0, 0, 0, 0.58)";
+                } else {
+                    nav.style.background = "rgba(7, 7, 12, 0.88)";
+                    nav.style.boxShadow = "0 24px 70px rgba(0, 0, 0, 0.45)";
+                }
+            }
 
-const topBtn = document.getElementById("topBtn");
+            if (topButton) {
+                topButton.style.display = window.scrollY > 350 ? "flex" : "none";
+            }
+        },
+        { passive: true }
+    );
 
-window.addEventListener("scroll", () => {
+    // Scroll reveal animation
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    if (topBtn) {
+    const revealElements = document.querySelectorAll(
+        ".section-title, .service-card, .about-card, .stat-box, .faq-item"
+    );
 
-        if (window.scrollY > 300) {
-
-            topBtn.style.display = "flex";
-
-        } else {
-
-            topBtn.style.display = "none";
-
-        }
-
-    }
-
-});
-
-if (topBtn) {
-
-    topBtn.addEventListener("click", () => {
-
-        window.scrollTo({
-
-            top: 0,
-
-            behavior: "smooth"
-
+    if (!reduceMotion && "IntersectionObserver" in window) {
+        revealElements.forEach((element, index) => {
+            element.style.opacity = "0";
+            element.style.transform = "translateY(30px)";
+            element.style.transition =
+                "opacity 0.75s ease, transform 0.75s ease";
+            element.style.transitionDelay = `${(index % 4) * 80}ms`;
         });
 
-    });
-
-}
-
-// Copy Signal Username
-
-function copySignal() {
-
-    navigator.clipboard.writeText("muyerntrusted.01");
-
-    alert("Signal username copied:\nmuyerntrusted.01");
-
-}
-
-// Smooth Fade-In Animation
-
-const observer = new IntersectionObserver((entries) => {
-
-    entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-            entry.target.classList.add("show");
-
-        }
-
-    });
-
-}, {
-
-    threshold: 0.15
-
-});
-
-document.querySelectorAll("section").forEach(section => {
-
-    section.classList.add("hidden");
-
-    observer.observe(section);
-
-});
-
-// ===============================
-// Navbar Background on Scroll
-// ===============================
-
-const navbar = document.querySelector("nav");
-
-window.addEventListener("scroll", () => {
-
-    if (!navbar) return;
-
-    if (window.scrollY > 60) {
-
-        navbar.style.background = "rgba(6,15,28,.96)";
-        navbar.style.boxShadow = "0 15px 40px rgba(0,0,0,.35)";
-
-    } else {
-
-        navbar.style.background = "rgba(8,16,30,.82)";
-        navbar.style.boxShadow = "0 10px 40px rgba(0,0,0,.35)";
-
-    }
-
-});
-
-// ===============================
-// Contact Form
-// ===============================
-
-const form = document.querySelector(".contact-form");
-
-if (form) {
-
-    form.addEventListener("submit", function (e) {
-
-        e.preventDefault();
-
-        alert(
-            "Thank you for contacting MUYERN TRUST CYBERSECURITY.\n\nYour request has been received. We will respond as soon as possible."
+        const observer = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -40px 0px"
+            }
         );
 
-        form.reset();
+        revealElements.forEach(element => observer.observe(element));
+    }
 
+    // Button press effect
+    document
+        .querySelectorAll(".btn, .btn-outline, .nav-btn")
+        .forEach(button => {
+            button.addEventListener("pointerdown", function () {
+                this.style.transform = "scale(0.96)";
+            });
+
+            const restore = function () {
+                this.style.transform = "";
+            };
+
+            button.addEventListener("pointerup", restore);
+            button.addEventListener("pointerleave", restore);
+            button.addEventListener("pointercancel", restore);
+        });
+
+    // Back to top
+    if (topButton) {
+        topButton.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-item").forEach(item => {
+        item.addEventListener("click", () => {
+            item.classList.toggle("active");
+        });
     });
-
-}
-
-// ===============================
-// Button Click Animation
-// ===============================
-
-document.querySelectorAll(".btn").forEach(button => {
-
-    button.addEventListener("click", function () {
-
-        this.style.transform = "scale(.96)";
-
-        setTimeout(() => {
-
-            this.style.transform = "";
-
-        }, 150);
-
-    });
-
 });
+
+// Signal username copy function
+async function copySignal() {
+    const username = "muyerntrusted.01";
+
+    try {
+        await navigator.clipboard.writeText(username);
+    } catch {
+        const textarea = document.createElement("textarea");
+        textarea.value = username;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        textarea.remove();
+    }
+
+    alert(`Signal username copied:\n${username}`);
+}

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Thank You | MUYERN TRUST</title>
+
+<meta name="description"
+content="Thank you for contacting MUYERN TRUST. Your cybersecurity enquiry has been received and will be reviewed by our team.">
+
+<meta name="robots" content="noindex, follow">
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+/* =====================================
+   THANK YOU PAGE
+===================================== */
+
+.thank-you-page {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 210px 8% 110px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(124, 58, 237, 0.22),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(212, 175, 55, 0.16),
+            transparent 30%
+        ),
+        linear-gradient(180deg, #090910, #040407);
+}
+
+.thank-you-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 920px;
+
+    padding: 58px 42px;
+
+    border-radius: 32px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.095),
+            rgba(255, 255, 255, 0.035)
+        );
+
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.5),
+        0 0 34px rgba(212, 175, 55, 0.08);
+
+    overflow: hidden;
+}
+
+.thank-you-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.12),
+            transparent 42%
+        );
+
+    opacity: 0.34;
+
+    pointer-events: none;
+}
+
+.thank-you-icon {
+    position: relative;
+    z-index: 2;
+
+    width: 102px;
+    height: 102px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 28px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--green),
+            var(--cyan)
+        );
+
+    color: white;
+
+    font-size: 45px;
+
+    box-shadow:
+        0 0 36px rgba(34, 197, 94, 0.26);
+}
+
+.thank-you-card h1 {
+    position: relative;
+    z-index: 2;
+
+    margin-bottom: 20px;
+
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: 1.08;
+
+    color: var(--white);
+}
+
+.thank-you-card h1 span {
+    display: block;
+
+    margin-top: 8px;
+
+    background:
+        linear-gradient(
+            110deg,
+            var(--gold),
+            var(--orange),
+            #fff1ad,
+            var(--gold)
+        );
+
+    background-size: 220% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: goldText 6s linear infinite;
+}
+
+.thank-you-card > p {
+    position: relative;
+    z-index: 2;
+
+    max-width: 720px;
+    margin: 0 auto;
+
+    color: var(--text);
+
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+.thank-you-details {
+    position: relative;
+    z-index: 2;
+
+    margin: 34px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.thank-you-detail {
+    padding: 24px 18px;
+
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid var(--border);
+}
+
+.thank-you-detail i {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 16px;
+
+    border-radius: 17px;
+
+    color: white;
+
+    font-size: 23px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--purple),
+            var(--blue)
+        );
+}
+
+.thank-you-detail:nth-child(2) i {
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold),
+            var(--orange)
+        );
+}
+
+.thank-you-detail:nth-child(3) i {
+    background:
+        linear-gradient(
+            135deg,
+            var(--green),
+            var(--cyan)
+        );
+}
+
+.thank-you-detail h2 {
+    margin-bottom: 8px;
+
+    color: var(--white);
+
+    font-size: 18px;
+}
+
+.thank-you-detail p {
+    color: var(--text);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.thank-you-actions {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 38px;
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.thank-you-note {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 30px;
+    padding: 18px 20px;
+
+    border-radius: 18px;
+
+    background: rgba(249, 115, 22, 0.08);
+
+    border: 1px solid rgba(249, 115, 22, 0.26);
+
+    color: var(--text);
+
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.thank-you-note strong {
+    color: var(--orange);
+}
+
+@media (max-width: 800px) {
+
+    .thank-you-page {
+        padding: 150px 6% 90px;
+    }
+
+    .thank-you-card {
+        padding: 44px 26px;
+    }
+
+    .thank-you-details {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .thank-you-card {
+        padding: 38px 20px;
+    }
+
+    .thank-you-icon {
+        width: 82px;
+        height: 82px;
+
+        font-size: 36px;
+    }
+
+    .thank-you-actions {
+        flex-direction: column;
+    }
+
+    .thank-you-actions a {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+NAVIGATION
+========================= -->
+
+<nav>
+
+<div class="logo">
+
+<div class="logo-icon">
+
+<i class="fas fa-shield-halved"></i>
+
+</div>
+
+<div class="logo-text">
+
+<h2>MUYERN TRUST</h2>
+
+<span>ESTABLISHED 1998</span>
+
+</div>
+
+</div>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="about.html">About</a></li>
+
+<li><a href="services.html">Services</a></li>
+
+<li><a href="contact.html">Contact</a></li>
+
+<li><a href="privacy.html">Privacy</a></li>
+
+<li><a href="terms.html">Terms</a></li>
+
+</ul>
+
+<a href="contact.html" class="nav-btn">
+
+New Enquiry
+
+</a>
+
+</nav>
+
+<!-- =========================
+THANK YOU CONTENT
+========================= -->
+
+<main class="thank-you-page">
+
+<section class="thank-you-card">
+
+<div class="thank-you-icon">
+
+<i class="fas fa-check"></i>
+
+</div>
+
+<h1>
+
+Thank You
+
+<span>Your Enquiry Has Been Received</span>
+
+</h1>
+
+<p>
+
+Your message has been submitted successfully.
+
+The MUYERN TRUST team will review the information
+you provided and respond through your selected
+contact method where appropriate.
+
+</p>
+
+<div class="thank-you-details">
+
+<div class="thank-you-detail">
+
+<i class="fas fa-magnifying-glass-chart"></i>
+
+<h2>Initial Review</h2>
+
+<p>
+
+Your enquiry will be reviewed to understand
+the service requested and the information provided.
+
+</p>
+
+</div>
+
+<div class="thank-you-detail">
+
+<i class="fas fa-comments"></i>
+
+<h2>Professional Follow-Up</h2>
+
+<p>
+
+Where appropriate, our team will contact you
+to discuss requirements and possible next steps.
+
+</p>
+
+</div>
+
+<div class="thank-you-detail">
+
+<i class="fas fa-user-shield"></i>
+
+<h2>Confidential Handling</h2>
+
+<p>
+
+Your enquiry will be handled carefully
+and used only for legitimate service purposes.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="thank-you-actions">
+
+<a href="index.html" class="btn">
+
+<i class="fas fa-house"></i>
+
+Return to Homepage
+
+</a>
+
+<a href="services.html" class="btn-outline">
+
+<i class="fas fa-shield-halved"></i>
+
+View Our Services
+
+</a>
+
+</div>
+
+<div class="thank-you-note">
+
+<strong>Security reminder:</strong>
+
+Never send passwords, authentication codes,
+cryptocurrency seed phrases or private wallet keys
+through email, live chat, WhatsApp, Telegram
+or ordinary website forms.
+
+</div>
+
+</section>
+
+</main>
+
+<!-- =========================
+FOOTER
+========================= -->
+
+<footer>
+
+<div class="footer-content">
+
+<h2>MUYERN TRUST</h2>
+
+<p>
+
+Enterprise Cybersecurity Solutions • Established 1998
+
+</p>
+
+<p>
+
+Cybersecurity Consulting • Digital Forensics • Cloud Security
+• Incident Response • Managed Security • Digital Asset Protection
+
+</p>
+
+<p>
+
+📧 muyerntrusted@mail-me.com
+
+</p>
+
+<p>
+
+📞 +1 202 703 2239
+
+</p>
+
+<p>
+
+🌍 Worldwide Remote Support
+
+</p>
+
+</div>
+
+<div class="copyright">
+
+© 1998–2026 MUYERN TRUST. All Rights Reserved.
+
+</div>
+
+</footer>
+
+<!-- =========================
+FLOATING CONTACT BUTTONS
+========================= -->
+
+<div class="floating-quick-contact">
+
+<a
+href="https://wa.me/12027032239?text=Hello%20MUYERN%20TRUST,%20I%20would%20like%20to%20discuss%20your%20cybersecurity%20services."
+target="_blank"
+rel="noopener"
+class="quick-contact-btn quick-whatsapp"
+aria-label="Chat with MUYERN TRUST on WhatsApp"
+title="WhatsApp"
+>
+
+<i class="fab fa-whatsapp"></i>
+
+<span>WhatsApp</span>
+
+</a>
+
+<a
+href="mailto:muyerntrusted@mail-me.com?subject=Cybersecurity%20Consultation"
+class="quick-contact-btn quick-email"
+aria-label="Email MUYERN TRUST"
+title="Email"
+>
+
+<i class="fas fa-envelope"></i>
+
+<span>Email Us</span>
+
+</a>
+
+<button
+id="topBtn"
+type="button"
+class="quick-contact-btn quick-top"
+aria-label="Back to top"
+title="Back to top"
+>
+
+<i class="fas fa-arrow-up"></i>
+
+<span>Top</span>
+
+</button>
+
+</div>
+
+<!-- =========================
+MAIN JAVASCRIPT
+========================= -->
+
+<script src="script.js"></script>
+
+<!-- =========================
+TAWK.TO LIVE CHAT
+========================= -->
+
+<script type="text/javascript">
+
+var Tawk_API = Tawk_API || {};
+
+var Tawk_LoadStart = new Date();
+
+(function(){
+
+var s1 = document.createElement("script");
+
+var s0 = document.getElementsByTagName("script")[0];
+
+s1.async = true;
+
+s1.src =
+"https://embed.tawk.to/6a54165399e61d1d501ee00b/1jtc7ee5u";
+
+s1.charset = "UTF-8";
+
+s1.setAttribute("crossorigin", "*");
+
+s0.parentNode.insertBefore(s1, s0);
+
+})();
+
+</script>
+
+</body>
+
+</html>
